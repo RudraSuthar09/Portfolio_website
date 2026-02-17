@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { FaGithub, FaLinkedin, FaEnvelope, FaCode, FaBrain } from 'react-icons/fa'
+import { FaGithub, FaLinkedin, FaEnvelope, FaCode, FaBrain, FaFileAlt } from 'react-icons/fa'
 
 const Hero = () => {
   return (
@@ -59,10 +59,13 @@ const Hero = () => {
               { icon: FaGithub, link: 'https://github.com/RudraSuthar09', color: 'hover:text-neon-blue' },
               { icon: FaLinkedin, link: '#', color: 'hover:text-neon-purple' },
               { icon: FaEnvelope, link: '#contact', color: 'hover:text-neon-pink' },
+              { icon: FaFileAlt, link: 'https://drive.google.com/file/d/1iwPx0Nbzb_eLI-27hE3mRH5VNldOVWci/view?usp=sharing', color: 'hover:text-neon-blue', target: '_blank' },
             ].map((social, index) => (
               <motion.a
                 key={index}
                 href={social.link}
+                target={social.target}
+                rel={social.target === '_blank' ? 'noopener noreferrer' : undefined}
                 whileHover={{ scale: 1.2, rotate: 5 }}
                 className={`text-3xl text-gray-400 ${social.color} transition-colors duration-300`}
               >
