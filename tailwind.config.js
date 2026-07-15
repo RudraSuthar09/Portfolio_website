@@ -7,27 +7,43 @@ export default {
   theme: {
     extend: {
       colors: {
-        neon: {
-          blue: '#00f3ff',
-          purple: '#b829fc',
-          pink: '#ff2e97',
-          green: '#39ff14',
+        // Near-black page canvas
+        ink: {
+          DEFAULT: '#0b0b0c',
+          deep: '#0d0a0a',
+        },
+        // Very dark maroon panels
+        maroon: {
+          DEFAULT: '#1a0808',
+          light: '#200a0a',
+        },
+        // Oxblood accent. `oxblood` is for borders/graphics only (3.4:1 on ink).
+        // Use `oxblood.text` for any red *text* — it clears 5:1 on ink.
+        oxblood: {
+          DEFAULT: '#c8202c',
+          text: '#e8434f',
+          deep: '#8f1720',
+        },
+        cream: '#f2e9dc',
+        muted: '#a8a29e',
+        hairline: '#2a2320',
+      },
+      fontFamily: {
+        display: ['Anton', 'Impact', 'Haettenschweiler', 'sans-serif'],
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        script: ['"Dancing Script"', 'cursive'],
+      },
+      letterSpacing: {
+        eyebrow: '0.22em',
+      },
+      keyframes: {
+        'dot-pulse': {
+          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+          '50%': { opacity: '0.35', transform: 'scale(0.8)' },
         },
       },
       animation: {
-        'glow': 'glow 2s ease-in-out infinite alternate',
-        'float': 'float 3s ease-in-out infinite',
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      },
-      keyframes: {
-        glow: {
-          '0%': { textShadow: '0 0 10px #00f3ff, 0 0 20px #00f3ff, 0 0 30px #00f3ff' },
-          '100%': { textShadow: '0 0 20px #00f3ff, 0 0 30px #00f3ff, 0 0 40px #00f3ff' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-20px)' },
-        },
+        'dot-pulse': 'dot-pulse 2s ease-in-out infinite',
       },
     },
   },

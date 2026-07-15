@@ -1,179 +1,193 @@
-import React from 'react'
 import { motion } from 'framer-motion'
-import { FaGithub, FaLinkedin, FaEnvelope, FaCode, FaBrain, FaFileAlt } from 'react-icons/fa'
+import { FiMail, FiPhone } from 'react-icons/fi'
 
-const Hero = () => {
+const STATS = [
+  { value: '2+', label: 'Years\nExperience' },
+  { value: '4+', label: 'Major Projects\nShipped' },
+  { value: 'Top 2.23%', label: 'Amazon ML\nSummer School' },
+]
+
+const EASE = [0.22, 1, 0.36, 1]
+
+/* Plain object animations only. Framer writes an inline `transform`, so any
+   element it animates must NOT also rely on a Tailwind translate class — the
+   positioning lives on a plain wrapper, the motion lives on the child. */
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.8, delay, ease: EASE },
+})
+
+function Hero() {
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center pt-16 px-4">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-        {/* Left Side - Text */}
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
+    <section id="top" className="relative isolate flex min-h-screen flex-col overflow-hidden pt-16">
+      {/* ── Eyebrow bar ─────────────────────────────────────────────── */}
+      <motion.div
+        {...fadeUp(0)}
+        className="relative z-30 mx-auto w-full max-w-[1600px] px-6 lg:px-12"
+      >
+        <div className="flex flex-col gap-2 border-b border-hairline py-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="eyebrow">
+            <span className="text-oxblood-text">Software Developer</span>
+            <span className="mx-3 text-hairline">/</span>
+            <span className="text-muted">AI &amp; Full-Stack Engineer</span>
+          </p>
+
+          <p className="eyebrow flex items-center gap-2.5 text-muted">
+            Available for Opportunities
+            <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-oxblood animate-dot-pulse" />
+          </p>
+        </div>
+      </motion.div>
+
+      {/* ── Stage ───────────────────────────────────────────────────── */}
+      <div className="relative flex-1">
+        {/* Giant red word — full-bleed, centred, cropped at both edges.
+            Wrapper owns the centring; motion only scales/fades the span. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1 z-0 -translate-x-1/2 select-none"
         >
-          <motion.h1
-            className="text-5xl md:text-7xl font-bold mb-4"
-            initial={{ opacity: 0, y: 20 }}
+          <motion.span
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.5, ease: EASE }}
+            className="block whitespace-nowrap bg-gradient-to-b from-[#e0202e] via-[#b81c27] to-[#1d0508] bg-clip-text font-display text-[23.5vw] uppercase leading-[0.82] tracking-tight text-transparent"
+          >
+            Portfolio
+          </motion.span>
+        </div>
+
+        {/* Bottom fade — dissolves the word into the page */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[6] h-1/2 bg-gradient-to-t from-ink via-ink/80 to-transparent"
+        />
+
+        {/* Portrait — centre stage, in front of the word.
+            Wrapper positions; motion child fades in. */}
+        <div className="relative z-10 mx-auto mt-4 h-[42vh] sm:h-[46vh] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:h-[80vh] lg:-translate-x-1/2">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+            transition={{ duration: 1.1, delay: 0.25, ease: EASE }}
+            className="relative h-full"
           >
-            Hello, I'm <span className="bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink bg-clip-text text-transparent animate-gradient whitespace-nowrap">Rudra Suthar</span>
-          </motion.h1>
+            <div
+              aria-hidden="true"
+              className="absolute left-1/2 top-[40%] -z-10 aspect-square w-[130%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-oxblood/20 blur-[110px]"
+            />
 
-          <motion.div
-            className="text-xl md:text-2xl text-gray-400 mb-6 space-y-2"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-          >
-            <p className="flex items-center gap-2">
-              <FaCode className="text-neon-blue" />
-              Aspiring Software Developer
-            </p>
-            <p className="flex items-center gap-2">
-              <FaBrain className="text-neon-purple" />
-              ML & Deep Learning Enthusiast
-            </p>
+            {/* TODO: portrait is /public/rudra_final.webp (transparent cut-out, PNG fallback).
+                The bottom fade is baked into the file's alpha, so no CSS mask and no
+                drop-shadow here — a shadow is what makes a cut-out read as a sticker. */}
+            <picture>
+              <source srcSet="/rudra_final.webp" type="image/webp" />
+              <img
+                src="/rudra_final.png"
+                alt="Rudra Suthar"
+                width="753"
+                height="1280"
+                className="mx-auto h-full w-auto object-contain object-bottom"
+              />
+            </picture>
           </motion.div>
+        </div>
 
-          <motion.p
-            className="text-gray-300 text-lg mb-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-          >
-            Intern at <span className="text-neon-blue font-semibold">IIM Bangalore</span>, 
-            working on oTree and Django projects. Passionate about building full-stack applications 
-            and exploring the frontiers of AI/ML.
-          </motion.p>
+        {/* ── Copy + stats, sitting low over the word ─────────────────── */}
+        <div className="relative z-20 lg:absolute lg:inset-x-0 lg:bottom-[3%]">
+          <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-end gap-10 px-6 pb-14 lg:grid-cols-12 lg:gap-6 lg:px-12 lg:pb-0">
+            {/* Left — name */}
+            <div className="lg:col-span-5">
+              <motion.p {...fadeUp(0.35)} className="font-script text-3xl text-cream sm:text-4xl">
+                Hello, I&apos;m
+              </motion.p>
 
-          {/* Social Links */}
-          <motion.div
-            className="flex gap-4 mb-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-          >
-            {[
-              { icon: FaGithub, link: 'https://github.com/RudraSuthar09', color: 'hover:text-neon-blue' },
-              { icon: FaLinkedin, link: '#', color: 'hover:text-neon-purple' },
-              { icon: FaEnvelope, link: '#contact', color: 'hover:text-neon-pink' },
-              { icon: FaFileAlt, link: 'https://drive.google.com/file/d/1iwPx0Nbzb_eLI-27hE3mRH5VNldOVWci/view?usp=sharing', color: 'hover:text-neon-blue', target: '_blank' },
-            ].map((social, index) => (
-              <motion.a
-                key={index}
-                href={social.link}
-                target={social.target}
-                rel={social.target === '_blank' ? 'noopener noreferrer' : undefined}
-                whileHover={{ scale: 1.2, rotate: 5 }}
-                className={`text-3xl text-gray-400 ${social.color} transition-colors duration-300`}
+              <motion.h1
+                {...fadeUp(0.45)}
+                className="mt-1 font-display text-[15vw] uppercase leading-[0.86] tracking-wide text-cream drop-shadow-[0_6px_30px_rgba(0,0,0,0.8)] sm:text-[10vw] lg:text-[5.5rem]"
               >
-                <social.icon />
-              </motion.a>
-            ))}
-          </motion.div>
+                Rudra
+                <br />
+                Suthar
+              </motion.h1>
 
-          {/* CTA Buttons */}
-          <motion.div
-            className="flex gap-4 flex-wrap"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
-          >
-            <a
-              href="#projects"
-              className="px-8 py-3 bg-gradient-to-r from-neon-blue to-neon-purple rounded-lg font-semibold hover:shadow-lg hover:shadow-neon-blue/50 transition-all duration-300"
-            >
-              View Projects
-            </a>
-            <a
-              href="#contact"
-              className="px-8 py-3 border-2 border-neon-purple rounded-lg font-semibold hover:bg-neon-purple/10 transition-all duration-300"
-            >
-              Contact Me
-            </a>
-          </motion.div>
-        </motion.div>
+              <motion.p
+                {...fadeUp(0.55)}
+                className="mt-4 font-display text-base uppercase leading-snug tracking-[0.14em] text-oxblood-text sm:text-lg"
+              >
+                Full-Stack Developer
+                <span className="mx-2 text-cream/40">|</span>
+                <br className="hidden sm:block" />
+                Agentic AI &amp; GenAI Systems
+              </motion.p>
 
-        {/* Right Side - Photo with Animated Border */}
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          className="relative hidden md:flex items-center justify-center"
-        >
-          <div className="relative w-96 h-96 lg:w-[450px] lg:h-[450px]">
-            {/* Animated Rotating Rings */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-              className="absolute inset-0 border-2 border-neon-blue/30 rounded-full"
-            />
-            <motion.div
-              animate={{ rotate: -360 }}
-              transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
-              className="absolute inset-0 border-2 border-neon-purple/30 rounded-full m-6"
-            />
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
-              className="absolute inset-0 border-2 border-neon-pink/30 rounded-full m-12"
-            />
+              <motion.div
+                {...fadeUp(0.6)}
+                className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted"
+              >
+                <a
+                  href="mailto:rudrasuthar09@gmail.com"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-cream"
+                >
+                  <FiMail size={15} className="text-oxblood" aria-hidden="true" />
+                  rudrasuthar09@gmail.com
+                </a>
+                <a
+                  href="tel:+919016009390"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-cream"
+                >
+                  <FiPhone size={15} className="text-oxblood" aria-hidden="true" />
+                  +91 90160 09390
+                </a>
+              </motion.div>
 
-            {/* Photo Container with Glowing Border - LARGER SIZE */}
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="absolute inset-0 m-16 rounded-full overflow-hidden"
-              style={{
-                background: 'linear-gradient(135deg, #00f3ff, #b829fc, #ff2e97, #00f3ff)',
-                backgroundSize: '300% 300%',
-                animation: 'gradient-rotate 4s ease infinite',
-                padding: '4px',
-              }}
-            >
-              <div className="w-full h-full rounded-full height=20px overflow-hidden bg-gray-200 relative">
-                <img
-                  src="/photobang.jpeg"
-                  alt="Rudra Suthar"
-                  className="w-full h-full object-cover object-center scale-80"
-                  style={{
-                    objectPosition: 'center 90%', // Adjust this to position your face
-                  }}
-                  onError={(e) => {
-                    // Fallback if image not found
-                    e.target.style.display = 'none'
-                    const placeholder = document.createElement('div')
-                    placeholder.className = 'absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-neon-blue/20 to-neon-purple/20'
-                    placeholder.innerHTML = `
-                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-32 h-32 text-neon-blue mb-4">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" />
-                      </svg>
-                      <p class="text-gray-400 text-sm">Add your photo as<br/><span class="text-neon-blue">/public/your-photo.jpg</span></p>
-                    `
-                    e.target.parentElement.appendChild(placeholder)
-                  }}
-                />
-              </div>
-            </motion.div>
+              <motion.p
+                {...fadeUp(0.65)}
+                className="mt-5 max-w-sm text-sm leading-relaxed text-muted"
+              >
+                I build full-stack products, agentic/GenAI systems, and data-driven platforms —
+                from research prototypes to production dashboards.
+              </motion.p>
 
-            {/* Floating Code Icons */}
-            <motion.div
-              animate={{ y: [0, -20, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -top-2 right-8 bg-gray-900 p-4 rounded-full border-2 border-neon-blue shadow-lg shadow-neon-blue/50 z-10"
+              <motion.div {...fadeUp(0.75)} className="mt-7 flex flex-wrap items-center gap-6">
+                <span className="flex items-center gap-3">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-oxblood">
+                    <span className="h-1.5 w-1.5 rounded-full bg-oxblood animate-dot-pulse" />
+                  </span>
+                  <span className="eyebrow text-muted">Available Worldwide</span>
+                </span>
+
+                <a href="#work" className="link-underline eyebrow text-cream hover:text-oxblood-text">
+                  View Work →
+                </a>
+              </motion.div>
+            </div>
+
+            {/* Centre column left empty — the portrait occupies it */}
+            <div className="hidden lg:col-span-4 lg:block" aria-hidden="true" />
+
+            {/* Right — stats rail */}
+            <motion.dl
+              {...fadeUp(0.85)}
+              className="grid grid-cols-3 gap-4 lg:col-span-3 lg:w-full lg:max-w-[300px] lg:justify-self-end lg:grid-cols-1 lg:gap-0"
             >
-              <FaCode className="text-3xl text-neon-blue" />
-            </motion.div>
-            <motion.div
-              animate={{ y: [0, 20, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-              className="absolute bottom-8 -left-2 bg-gray-900 p-4 rounded-full border-2 border-neon-purple shadow-lg shadow-neon-purple/50 z-10"
-            >
-              <FaBrain className="text-3xl text-neon-purple" />
-            </motion.div>
+              {STATS.map(({ value, label }) => (
+                <div
+                  key={label}
+                  className="flex flex-col gap-1 border-t border-hairline pt-3 lg:flex-row lg:items-center lg:gap-5 lg:border-t-0 lg:border-b lg:py-4 lg:last:border-b-0"
+                >
+                  <dt className="font-display text-3xl leading-none tracking-wide text-oxblood lg:w-28 lg:text-4xl">
+                    {value}
+                  </dt>
+                  <dd className="whitespace-pre-line text-[0.65rem] uppercase leading-relaxed tracking-eyebrow text-muted">
+                    {label}
+                  </dd>
+                </div>
+              ))}
+            </motion.dl>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
